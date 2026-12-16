@@ -1,4 +1,4 @@
-import { ROLES, getCollectionKey, getAutoRemoveKey } from "./store.js";
+import { ROLES, getCollectionKey, getAutoRemoveKey, getDrawRoles } from "./store.js";
 
 const participantTemplate = document.getElementById("participantTemplate");
 
@@ -7,6 +7,7 @@ export function renderAll(state) {
         renderList(state, role);
         renderAutoRemove(state, role);
     }
+    renderDrawMode(state);
 }
 
 export function renderList(state, role) {
@@ -26,6 +27,16 @@ export function renderAutoRemove(state, role) {
     const input = document.querySelector(`[data-auto-remove="${role}"]`);
     if (!input || !key) return;
     input.checked = Boolean(state[key]);
+}
+
+export function renderDrawMode(state) {
+    const radio = document.querySelector(`input[name="drawMode"][value="${state.drawMode}"]`);
+    if (radio) radio.checked = true;
+
+    const drawRoles = getDrawRoles(state.drawMode);
+    document.querySelectorAll(".column[data-role]").forEach((column) => {
+        column.dataset.inDraw = String(drawRoles.includes(column.dataset.role));
+    });
 }
 
 function buildItem(role, name) {

@@ -4,8 +4,9 @@ import {
     getCollectionKey,
     getAutoRemoveKey,
     normalizeName,
+    isDrawMode,
 } from "./store.js";
-import { renderAll, renderList, renderAutoRemove } from "./render.js";
+import { renderAll, renderList, renderAutoRemove, renderDrawMode } from "./render.js";
 import { executeDraw } from "./draw.js";
 import { exportToFile, setupImport } from "./io.js";
 
@@ -43,6 +44,15 @@ function bindEvents() {
             state[key] = cb.checked;
             saveState(state);
             renderAutoRemove(state, role);
+        });
+    });
+
+    document.querySelectorAll('input[name="drawMode"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+            if (!radio.checked || !isDrawMode(radio.value)) return;
+            state.drawMode = radio.value;
+            saveState(state);
+            renderDrawMode(state);
         });
     });
 

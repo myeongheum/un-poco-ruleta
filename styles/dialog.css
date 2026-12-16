@@ -43,11 +43,19 @@
 }
 
 .result-dialog__cards {
+    --card-gap: 16px;
+    /*
+       카드 한 장이 차지하는 트랙 폭: 화면을 3등분한 폭과 카드 기본 폭(380px) 중 큰 값.
+       3장이면 기존처럼 가로를 3등분해 채우고, 1~2장이면 같은 간격을 유지한 채 가운데로 모인다.
+       공간이 부족하면 minmax(0, …)에 따라 트랙이 균등하게 줄어든다.
+    */
+    --card-track: max(380px, (100% - 2 * var(--card-gap)) / 3);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--card-count, 3), minmax(0, var(--card-track)));
+    justify-content: center;
     align-items: center;
     justify-items: center;
-    gap: 16px;
+    gap: var(--card-gap);
     padding: 30px;
     pointer-events: auto;
     overflow-y: auto;
