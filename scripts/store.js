@@ -24,7 +24,7 @@ const DEFAULT_STATE = Object.freeze({
     isAutoRemoveLeaders: true,
     isAutoRemoveFollowers: true,
     isAutoRemoveOrchestras: false,
-    drawMode: "full",
+    drawMode: "pair",
 });
 
 export function getCollectionKey(role) {
