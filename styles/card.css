@@ -7,6 +7,18 @@
     transform: scaleX(1);
 }
 
+/*
+   결과 영역(.result-dialog__cards)이 카드 높이(500px)보다 낮으면 비율(380:500)을 유지한 채 카드를 줄인다.
+   너무 작아지지 않도록 높이 320px 아래로는 줄이지 않고, 그보다 낮은 화면에서는 결과 영역이 스크롤된다.
+   컨테이너 단위를 지원하지 않는 브라우저는 위의 고정 크기를 그대로 쓴다.
+*/
+@supports (height: 1cqh) {
+    .card {
+        width: min(380px, max(243.2px, 76cqh));
+        height: min(500px, max(320px, 100cqh));
+    }
+}
+
 .card[data-flipped="true"] {
     animation: card-flip 2s ease forwards;
 }

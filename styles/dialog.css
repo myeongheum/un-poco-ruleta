@@ -60,6 +60,7 @@
     pointer-events: auto;
     overflow-y: auto;
     min-height: 0;
+    container-type: size;
 }
 
 .result-dialog__cards::-webkit-scrollbar {
@@ -111,6 +112,18 @@
 
 .close-button[hidden] {
     display: none;
+}
+
+/* 세로가 낮은 화면: 상하 여백을 줄여 카드에 높이를 더 준다 */
+@media (max-height: 720px) {
+    .result-dialog__viewport {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .result-dialog__cards {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
 }
 
 @media (max-width: 720px) {
