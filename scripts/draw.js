@@ -1,40 +1,29 @@
-import { saveState, ROLES } from "./store.js";
+import { saveState, getCollectionKey, getAutoRemoveKey, getDrawRoles } from "./store.js";
 import { renderList } from "./render.js";
 import { openResultDialog } from "./dialog.js";
 
 export function executeDraw(state) {
-    if (state.leaders.length === 0 || state.followers.length === 0 || state.orchestras.length === 0) {
+    const roles = getDrawRoles(state.drawMode);
+    const pools = roles.map((role) => state[getCollectionKey(role)]);
+    if (pools.some((pool) => pool.length === 0)) {
         return;
     }
 
-    const pickedLeader = pickRandom(state.leaders);
-    const pickedFollower = pickRandom(state.followers);
-    const pickedOrchestra = pickRandom(state.orchestras);
+    const picks = roles.map((role, i) => ({ role, name: pickRandom(pools[i]) }));
 
-    openResultDialog({
-        Leader: pickedLeader,
-        Follower: pickedFollower,
-        Orchestra: pickedOrchestra,
-    });
+    openResultDialog(picks);
 
-    let changed = false;
-
-    if (state.isAutoRemoveLeaders) {
-        state.leaders = state.leaders.filter((n) => n !== pickedLeader);
-        changed = true;
-    }
-    if (state.isAutoRemoveFollowers) {
-        state.followers = state.followers.filter((n) => n !== pickedFollower);
-        changed = true;
-    }
-    if (state.isAutoRemoveOrchestras) {
-        state.orchestras = state.orchestras.filter((n) => n !== pickedOrchestra);
-        changed = true;
+    const removedRoles = [];
+    for (const { role, name } of picks) {
+        if (!state[getAutoRemoveKey(role)]) continue;
+        const key = getCollectionKey(role);
+        state[key] = state[key].filter((n) => n !== name);
+        removedRoles.push(role);
     }
 
-    if (changed) {
+    if (removedRoles.length > 0) {
         saveState(state);
-        for (const role of ROLES) {
+        for (const role of removedRoles) {
             renderList(state, role);
         }
     }

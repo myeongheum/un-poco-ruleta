@@ -5,6 +5,7 @@ const NAME_MIN_PX = 32;
 
 const dialogEl = document.getElementById("resultDialog");
 const cardsContainer = document.getElementById("resultCards");
+const subtitleEl = document.getElementById("resultSubtitle");
 const statusEl = document.getElementById("statusText");
 const closeBtn = document.getElementById("closeButton");
 const cardTemplate = document.getElementById("cardTemplate");
@@ -28,28 +29,18 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isCloseEnabled) closeDialog();
 });
 
-export function openResultDialog({ Leader, Follower, Orchestra }) {
+export function openResultDialog(picks) {
     cancelCloseButtonTimer();
     revealIndex = 0;
     isCloseEnabled = false;
+    subtitleEl.textContent = picks.length === 1 ? "The Chosen One" : "The Chosen Ones";
     statusEl.textContent = "Please Click to Reveal";
     statusEl.hidden = false;
     closeBtn.hidden = true;
 
-    cardsContainer.replaceChildren();
-    cardElements = [];
-
-    const entries = [
-        ["Leader", Leader],
-        ["Follower", Follower],
-        ["Orchestra", Orchestra],
-    ];
-
-    for (const [role, name] of entries) {
-        const card = buildCard(role, name);
-        cardsContainer.appendChild(card);
-        cardElements.push(card);
-    }
+    cardElements = picks.map(({ role, name }) => buildCard(role, name));
+    cardsContainer.style.setProperty("--card-count", String(cardElements.length));
+    cardsContainer.replaceChildren(...cardElements);
 
     dialogEl.hidden = false;
     requestAnimationFrame(() => {

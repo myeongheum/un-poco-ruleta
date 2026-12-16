@@ -8,6 +8,15 @@ export const ROLE_SYMBOLS = {
     Orchestra: "♣️",
 };
 
+const DRAW_MODE_ROLES = Object.freeze({
+    leader: Object.freeze(["Leader"]),
+    follower: Object.freeze(["Follower"]),
+    pair: Object.freeze(["Leader", "Follower"]),
+    full: Object.freeze(["Leader", "Follower", "Orchestra"]),
+});
+
+const DRAW_MODES = Object.freeze(Object.keys(DRAW_MODE_ROLES));
+
 const DEFAULT_STATE = Object.freeze({
     leaders: [],
     followers: [],
@@ -15,6 +24,7 @@ const DEFAULT_STATE = Object.freeze({
     isAutoRemoveLeaders: true,
     isAutoRemoveFollowers: true,
     isAutoRemoveOrchestras: false,
+    drawMode: "full",
 });
 
 export function getCollectionKey(role) {
@@ -31,6 +41,14 @@ export function getAutoRemoveKey(role) {
     return null;
 }
 
+export function isDrawMode(mode) {
+    return DRAW_MODES.includes(mode);
+}
+
+export function getDrawRoles(mode) {
+    return DRAW_MODE_ROLES[isDrawMode(mode) ? mode : DEFAULT_STATE.drawMode];
+}
+
 export function normalizeName(s) {
     if (typeof s !== "string") return "";
     return s.trim().replace(/\s+/g, " ").toLowerCase();
@@ -44,6 +62,7 @@ export function createState() {
         isAutoRemoveLeaders: DEFAULT_STATE.isAutoRemoveLeaders,
         isAutoRemoveFollowers: DEFAULT_STATE.isAutoRemoveFollowers,
         isAutoRemoveOrchestras: DEFAULT_STATE.isAutoRemoveOrchestras,
+        drawMode: DEFAULT_STATE.drawMode,
     };
 }
 
@@ -77,6 +96,7 @@ export function normalizeState(input) {
         isAutoRemoveLeaders: toBool(input.isAutoRemoveLeaders, base.isAutoRemoveLeaders),
         isAutoRemoveFollowers: toBool(input.isAutoRemoveFollowers, base.isAutoRemoveFollowers),
         isAutoRemoveOrchestras: toBool(input.isAutoRemoveOrchestras, base.isAutoRemoveOrchestras),
+        drawMode: isDrawMode(input.drawMode) ? input.drawMode : base.drawMode,
     };
 }
 
