@@ -38,6 +38,81 @@
     background-color: var(--color-gold);
 }
 
+/* Draw mode selector */
+.draw-mode {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    min-width: 0;
+    margin: 30px 0 0;
+    padding: 0;
+    border: none;
+}
+
+.draw-mode__group {
+    display: flex;
+}
+
+.draw-mode__option {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.draw-mode__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+.draw-mode__label {
+    position: relative;
+    display: block;
+    padding: 9px 24px;
+    border: 1px solid var(--color-gold-soft);
+    border-radius: var(--radius-button);
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+    text-align: center;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.draw-mode__chunk {
+    white-space: nowrap;
+}
+
+.draw-mode__option:not(:last-child) .draw-mode__label {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.draw-mode__option:not(:first-child) .draw-mode__label {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.draw-mode__option:hover .draw-mode__label {
+    z-index: 1;
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.draw-mode__input:checked + .draw-mode__label {
+    z-index: 1;
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-text-dark);
+}
+
+.draw-mode__input:focus-visible + .draw-mode__label {
+    outline: 2px solid var(--color-gold-hover);
+    outline-offset: 3px;
+}
+
 /* === Columns === */
 .columns {
     display: grid;
@@ -255,81 +330,6 @@
     align-items: center;
     gap: 18px;
     padding-bottom: 15px;
-}
-
-/* Draw mode selector */
-.draw-mode {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 30px;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.draw-mode__group {
-    display: flex;
-}
-
-.draw-mode__option {
-    position: relative;
-    cursor: pointer;
-    user-select: none;
-}
-
-.draw-mode__input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    width: 0;
-    height: 0;
-}
-
-.draw-mode__label {
-    position: relative;
-    display: block;
-    padding: 9px 24px;
-    border: 1px solid var(--color-gold-soft);
-    border-radius: var(--radius-button);
-    color: var(--color-text-secondary);
-    font-size: 1.125rem;
-    text-align: center;
-    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
-}
-
-.draw-mode__chunk {
-    white-space: nowrap;
-}
-
-.draw-mode__option:not(:last-child) .draw-mode__label {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.draw-mode__option:not(:first-child) .draw-mode__label {
-    margin-left: -1px;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-
-.draw-mode__option:hover .draw-mode__label {
-    z-index: 1;
-    color: var(--color-gold);
-    border-color: var(--color-gold);
-}
-
-.draw-mode__input:checked + .draw-mode__label {
-    z-index: 1;
-    background-color: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-text-dark);
-}
-
-.draw-mode__input:focus-visible + .draw-mode__label {
-    outline: 2px solid var(--color-gold-hover);
-    outline-offset: 3px;
 }
 
 .draw-button {

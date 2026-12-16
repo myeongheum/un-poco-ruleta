@@ -11,6 +11,8 @@
 ```
 ┌────────────────────────────────────────────────────────────────┐
 │                     Un Poco de Tango                           │
+│                           ─────                                │
+│ (Leader|Follower)  (Leader+Follower)  (Leader+Follower+Orch.)  │
 ├────────────────────┬────────────────────┬──────────────────────┤
 │  LEADERS       ☐   │  FOLLOWERS     ☐   │  ORCHESTRAS      ☐   │
 │  ┌──────────┐  +   │  ┌──────────┐  +   │  ┌──────────┐    +   │
@@ -20,15 +22,14 @@
 │  • Carla       ✕   │  • Diego       ✕   │  • Sexteto Sol   ✕   │
 │  • ...             │  • ...             │  • ...               │
 ├────────────────────┴────────────────────┴──────────────────────┤
-│ (Leader|Follower)  (Leader+Follower)  (Leader+Follower+Orch.)  │
 │                           [ Start ]                            │  
 │                      내보내기   불러오기                       │
 └────────────────────────────────────────────────────────────────┘
 ```
 
-- **헤더** — 골드톤 타이틀 `Un Poco de Tango`
+- **헤더** — 골드톤 타이틀 `Un Poco de Tango`와 구분선, 그 바로 밑의 추첨 방식 선택 버튼
 - **본문** — `LEADERS` / `FOLLOWERS` / `ORCHESTRAS` 3컬럼. 컬럼마다 (제목 + 자동 제거 체크박스) / (이름 입력란 + `+`) / (참가자 목록)
-- **푸터** — 추첨 방식 선택 버튼, `Start` 추첨 버튼, `내보내기` / `불러오기` JSON 버튼
+- **푸터** — `Start` 추첨 버튼, `내보내기` / `불러오기` JSON 버튼
 - **추첨 모달** — `El Destino` 타이틀과, 선택한 추첨 방식에 맞는 1~3장의 카드(`♠ ♥ ♣`)가 한 줄로 배치되어 한 장씩 뒤집힙니다.
 
 ---
@@ -61,7 +62,7 @@
 
 ### 4. 추첨 방식 선택
 
-`Start` 버튼 위의 선택 버튼으로 이번 추첨에서 어떤 역할을 뽑을지 고릅니다.
+타이틀 아래 구분선 바로 밑에 있는 선택 버튼으로 이번 추첨에서 어떤 역할을 뽑을지 고릅니다.
 
 | 방식 | 선택 버튼 | 뽑는 카드 | 한 명 이상 있어야 하는 컬럼 |
 |---|---|---|---|
@@ -69,7 +70,7 @@
 | Pair | `Leader + Follower` | Leader, Follower 2장 | Leaders, Followers |
 | Full | `Leader + Follower + Orchestra` | Leader, Follower, Orchestra 3장 | 세 컬럼 모두 |
 
-- 기본값은 기존과 같은 **Full**입니다.
+- 기본값은 **Pair**(`Leader + Follower`)입니다.
 - 선택한 방식에 포함되지 않는 컬럼은 흐리게 표시됩니다. 흐린 컬럼도 평소처럼 참가자를 추가하거나 삭제할 수 있습니다.
 - 마지막으로 선택한 방식은 자동 저장되므로, 새로고침한 뒤에도 그대로 유지됩니다.
 
@@ -107,11 +108,11 @@
   "isAutoRemoveLeaders": true,
   "isAutoRemoveFollowers": true,
   "isAutoRemoveOrchestras": false,
-  "drawMode": "full"
+  "drawMode": "pair"
 }
 ```
 
-`drawMode` 값은 `leader`(Single · Leader), `follower`(Single · Follower), `pair`, `full` 중 하나입니다. 이 값이 없는 예전 파일을 불러오면 `full`로 처리됩니다.
+`drawMode` 값은 `leader`(Single · Leader), `follower`(Single · Follower), `pair`, `full` 중 하나입니다. 이 값이 없는 예전 파일을 불러오면 기본값인 `pair`로 처리됩니다.
 
 ---
 

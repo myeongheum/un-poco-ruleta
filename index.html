@@ -16,6 +16,31 @@
             <header class="app__header">
                 <h1 class="app__title">Un Poco de Tango</h1>
                 <hr class="app__separator">
+                <fieldset class="draw-mode">
+                    <legend class="sr-only">Draw mode</legend>
+                    <div class="draw-mode__group" role="group" aria-label="Single">
+                        <label class="draw-mode__option">
+                            <input type="radio" class="draw-mode__input" name="drawMode" value="leader">
+                            <span class="draw-mode__label">Leader</span>
+                        </label>
+                        <label class="draw-mode__option">
+                            <input type="radio" class="draw-mode__input" name="drawMode" value="follower">
+                            <span class="draw-mode__label">Follower</span>
+                        </label>
+                    </div>
+                    <div class="draw-mode__group" role="group" aria-label="Pair">
+                        <label class="draw-mode__option">
+                            <input type="radio" class="draw-mode__input" name="drawMode" value="pair">
+                            <span class="draw-mode__label">Leader + Follower</span>
+                        </label>
+                    </div>
+                    <div class="draw-mode__group" role="group" aria-label="Full">
+                        <label class="draw-mode__option">
+                            <input type="radio" class="draw-mode__input" name="drawMode" value="full">
+                            <span class="draw-mode__label"><span class="draw-mode__chunk">Leader + Follower</span> <span class="draw-mode__chunk">+ Orchestra</span></span>
+                        </label>
+                    </div>
+                </fieldset>
                 <p>
             </header>
 
@@ -70,31 +95,6 @@
             </section>
 
             <footer class="app__footer">
-                <fieldset class="draw-mode">
-                    <legend class="sr-only">Draw mode</legend>
-                    <div class="draw-mode__group" role="group" aria-label="Single">
-                        <label class="draw-mode__option">
-                            <input type="radio" class="draw-mode__input" name="drawMode" value="leader">
-                            <span class="draw-mode__label">Leader</span>
-                        </label>
-                        <label class="draw-mode__option">
-                            <input type="radio" class="draw-mode__input" name="drawMode" value="follower">
-                            <span class="draw-mode__label">Follower</span>
-                        </label>
-                    </div>
-                    <div class="draw-mode__group" role="group" aria-label="Pair">
-                        <label class="draw-mode__option">
-                            <input type="radio" class="draw-mode__input" name="drawMode" value="pair">
-                            <span class="draw-mode__label">Leader + Follower</span>
-                        </label>
-                    </div>
-                    <div class="draw-mode__group" role="group" aria-label="Full">
-                        <label class="draw-mode__option">
-                            <input type="radio" class="draw-mode__input" name="drawMode" value="full">
-                            <span class="draw-mode__label"><span class="draw-mode__chunk">Leader + Follower</span> <span class="draw-mode__chunk">+ Orchestra</span></span>
-                        </label>
-                    </div>
-                </fieldset>
                 <button type="button" class="draw-button" id="drawButton">Start</button>
                 <div class="io-actions">
                     <button type="button" class="io-button" id="exportButton">내보내기</button>
