@@ -181,7 +181,7 @@ npx http-server -p 8000
 | `scripts/io.js` | JSON 내보내기/불러오기 |
 | `styles/theme.css` | 골드 팔레트, 폰트, 그림자 등 CSS 변수 |
 | `styles/main.css` | 3컬럼 레이아웃, 헤더·푸터, 참가자 리스트, 추첨 방식 선택 버튼 |
-| `styles/card.css` | 카드 플립 키프레임 (2초, 탄성 이징) |
+| `styles/card.css` | 카드 크기(결과 영역이 낮으면 비율을 유지한 채 축소)와 플립 키프레임 (2초, 탄성 이징) |
 | `styles/dialog.css` | 결과 모달 오버레이와 카드 수에 맞춘 카드 그리드 |
 
 ---
